@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog de Destinos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">TurismoJujuy</div>
+        <nav class="nav">
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li class="dropdown">
+                    <a href="destinos.html">Destinos ▼</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#">Quebrada</a></li>
+                        <li><a href="#">Valles</a></li>
+                        <li><a href="#">Puna</a></li>
+                    </ul>
+                </li>
+                <li><a href="agencias.html">Agencias</a></li>
+                <li><a href="precios.html">Precios</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contactos.html">Contactos</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="contenedor-blog">
+        
+        <input type="radio" id="tag-todos" name="tag" checked class="filtro-oculto">
+        <input type="radio" id="tag-novedades" name="tag" class="filtro-oculto">
+        <input type="radio" id="tag-consejos" name="tag" class="filtro-oculto">
+
+        <div class="tags-menu">
+            <label for="tag-todos" class="tag">#Todos</label>
+            <label for="tag-novedades" class="tag">#Novedades</label>
+            <label for="tag-consejos" class="tag">#Consejos</label>
+        </div>
+
+        <section class="blog-grid">
+            
+            <article class="articulo principal novedades">
+                <img src="https://picsum.photos/800/400?random=20" alt="Carnaval">
+                <div class="contenido-articulo">
+                    <span class="etiqueta">Novedades</span>
+                    <h2>Preparativos para el Carnaval: Todo lo que debes saber</h2>
+                    <p>Falta poco para el desentierro del diablo. Descubre las fechas, alojamientos y cómo prepararte para la festividad más grande del norte, asegurando tu lugar con anticipación.</p>
+                </div>
+            </article>
+
+            <article class="articulo consejos">
+                <img src="https://picsum.photos/400/300?random=21" alt="Equipaje Puna">
+                <div class="contenido-articulo">
+                    <span class="etiqueta">Consejos</span>
+                    <h2>¿Qué llevar en la mochila para la Puna?</h2>
+                    <p>El clima cambia drásticamente entre el día y la noche. Te armamos una lista definitiva para no sufrir el frío ni el apunamiento.</p>
+                </div>
+            </article>
+
+            <article class="articulo novedades">
+                <img src="https://picsum.photos/400/300?random=22" alt="Rutas Valles">
+                <div class="contenido-articulo">
+                    <span class="etiqueta">Novedades</span>
+                    <h2>Nuevos accesos en los Valles</h2>
+                    <p>Vialidad confirmó la finalización de las obras de mantenimiento en la ruta, facilitando el acceso a los circuitos de trekking.</p>
+                </div>
+            </article>
+
+            <article class="articulo consejos">
+                <img src="https://picsum.photos/400/300?random=23" alt="Hornocal">
+                <div class="contenido-articulo">
+                    <span class="etiqueta">Consejos</span>
+                    <h2>El mejor horario para visitar el Hornocal</h2>
+                    <p>El Cerro de los 14 Colores brilla diferente según la posición del sol. Conoce la hora exacta para sacar las mejores fotografías.</p>
+                </div>
+            </article>
+
+            <article class="articulo novedades">
+                <img src="https://picsum.photos/400/300?random=24" alt="Tren Solar">
+                <div class="contenido-articulo">
+                    <span class="etiqueta">Novedades</span>
+                    <h2>El Tren Solar de la Quebrada amplía sus horarios</h2>
+                    <p>Debido a la alta demanda, el servicio turístico incorporará nuevas frecuencias los fines de semana largos y feriados.</p>
+                </div>
+            </article>
+
+            <article class="articulo consejos">
+                <img src="https://picsum.photos/400/300?random=25" alt="Gastronomia">
+                <div class="contenido-articulo">
+                    <span class="etiqueta">Consejos</span>
+                    <h2>Ruta de la Empanada y el Tamal</h2>
+                    <p>No te puedes ir sin probar la gastronomía local. Te dejamos una guía con los mejores paradores ruteros y mercados tradicionales.</p>
+                </div>
+            </article>
+            
+            <article class="articulo novedades">
+                <img src="https://picsum.photos/400/300?random=26" alt="Termas">
+                <div class="contenido-articulo">
+                    <span class="etiqueta">Novedades</span>
+                    <h2>Reapertura de los complejos termales</h2>
+                    <p>Tras las tareas de modernización, las piletas de aguas termales vuelven a abrir sus puertas con nuevos servicios de spa.</p>
+                </div>
+            </article>
+
+            <article class="articulo consejos">
+                <img src="https://picsum.photos/400/300?random=27" alt="Artesanias">
+                <div class="contenido-articulo">
+                    <span class="etiqueta">Consejos</span>
+                    <h2>Guía para comprar artesanías auténticas</h2>
+                    <p>Aprende a distinguir los tejidos en lana de llama y oveja auténticos, apoyando directamente a los productores locales.</p>
+                </div>
+            </article>
+
+        </section>
+
+        <section class="seccion-comentarios">
+            <h3>Comentarios de Lectores</h3>
+            
+            <div class="comentario">
+                <div class="avatar-css" data-inicial="D"></div>
+                <div class="texto-comentario">
+                    <strong>Diego</strong>
+                    <p>¡Excelente artículo sobre el carnaval! Ya estoy preparando el viaje.</p>
+                </div>
+            </div>
+
+            <div class="comentario">
+                <div class="avatar-css" data-inicial="M"></div>
+                <div class="texto-comentario">
+                    <strong>María Eugenia</strong>
+                    <p>Muy útiles los consejos de la mochila. ¡Me salvaron del frío en las Salinas!</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+      <footer class="footer">
+        <div class="footer-contenido">
+            <div class="newsletter">
+                <h3>Suscríbete a nuestro Newsletter</h3>
+                <form>
+                    <input type="email" placeholder="Tu correo electrónico" required>
+                    <button type="submit">Enviar</button>
+                </form>
+            </div>
+            <div class="redes-sociales">
+                <a href="#">Facebook</a>
+                <a href="#">Instagram</a>
+            </div>
+        </div>
+        <div class="mapa">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14336.56860010901!2d-65.08866785!3d-24.38137355!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x941b08f4305886eb%3A0xc6ebdb3d1dc3f1fb!2sCiudad%20Perico%2C%20Jujuy!5e0!3m2!1ses!2sar!4v1700000000000!5m2!1ses!2sar" width="100%" height="200" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </footer>
+</body>
+</html>

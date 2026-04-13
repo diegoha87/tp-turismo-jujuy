@@ -1,0 +1,689 @@
+/* ==========================================================================
+   VARIABLES Y RESETEO GLOBAL
+   ========================================================================== */
+:root {
+    --color-primario: #2c3e50;
+    --color-secundario: #e74c3c;
+    --color-fondo: #f4f4f4;
+    --color-texto: #333;
+    --color-blanco: #fff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+}
+
+/* Ocultamos los radio buttons a nivel global ya que los usamos en varias páginas para filtros y estrellas */
+input[type="radio"] {
+    display: none;
+}
+
+/* ==========================================================================
+   ENCABEZADOS Y FOOTER (COMPARTIDOS EN TODAS LAS PÁGINAS)
+   ========================================================================== */
+
+/* Header Principal (Inicio) */
+.header {
+    background-color: var(--color-primario);
+    color: var(--color-blanco);
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 40px;
+    align-items: center;
+}
+
+.nav > ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.nav a {
+    color: var(--color-blanco);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Menú Desplegable (CSS Puro) */
+.dropdown { position: relative; }
+
+.dropdown-menu {
+    display: none; 
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: var(--color-primario);
+    flex-direction: column;
+    width: 150px;
+    z-index: 100;
+    list-style: none;
+}
+
+.dropdown-menu li { padding: 10px; }
+.dropdown:hover .dropdown-menu { display: flex; }
+
+/* Footer Compartido */
+.footer {
+    background-color: var(--color-primario);
+    color: var(--color-blanco);
+    padding: 30px;
+    margin-top: 40px;
+}
+
+.footer-contenido {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.newsletter input {
+    padding: 10px;
+    border: none;
+    border-radius: 4px;
+}
+
+.newsletter button {
+    padding: 10px 15px;
+    background-color: var(--color-secundario);
+    color: var(--color-blanco);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.redes-sociales a {
+    color: var(--color-blanco);
+    margin-left: 10px;
+    text-decoration: none;
+}
+
+/* ==========================================================================
+   PÁGINA 1: INICIO (HERO Y CARRUSEL)
+   ========================================================================== */
+
+/* Hero con Video */
+.hero {
+    height: 70vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.video-fondo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    transform: translate(-50%, -50%);
+    z-index: 0;
+    object-fit: cover;
+    filter: brightness(0.4);
+}
+
+.hero-overlay {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: white;
+}
+
+/* Animación del texto Hero */
+.texto-animado {
+    font-size: 3.5rem;
+    opacity: 0;
+    transform: translateY(-30px);
+    animation: aparecerTexto 1.2s ease-out forwards;
+}
+
+@keyframes aparecerTexto {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Contador Animado */
+@property --num {
+    syntax: "<integer>";
+    initial-value: 0;
+    inherits: false;
+}
+
+.contador-contenedor {
+    font-size: 1.5rem;
+    margin-top: 15px;
+    opacity: 0;
+    animation: aparecerTexto 1s ease-out 0.5s forwards; 
+}
+
+.contador::after {
+    counter-reset: visitas var(--num);
+    content: counter(visitas);
+    animation: contar 3s ease-out forwards;
+    animation-delay: 1s;
+    font-weight: bold;
+    color: #f1c40f;
+}
+
+@keyframes contar {
+    from { --num: 0; }
+    to { --num: 500; }
+}
+
+/* Carrusel de Testimonios */
+.testimonios {
+    padding: 60px 20px;
+    text-align: center;
+    background-color: var(--color-blanco);
+}
+
+.carrusel-contenedor {
+    width: 90%;
+    max-width: 700px;
+    margin: 30px auto;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    background: #f8f9fa;
+}
+
+.carrusel-slide {
+    display: flex;
+    width: 400%;
+    animation: deslizar 15s infinite;
+}
+
+.testimonio {
+    width: 25%;
+    padding: 40px;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--color-texto);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@keyframes deslizar {
+    0%, 20% { transform: translateX(0); }
+    30%, 50% { transform: translateX(-25%); }
+    60%, 80% { transform: translateX(-50%); }
+    90%, 100% { transform: translateX(-75%); }
+}
+
+.destinos {
+    padding: 40px;
+    text-align: center;
+}
+
+.destinos h2 {
+    margin-bottom: 30px;
+}
+
+/* El contenedor que pone las tarjetas una al lado de la otra */
+.grid-tarjetas {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap; /* Permite que bajen a la siguiente línea si la pantalla es chica */
+}
+
+/* El diseño de cada tarjeta individual */
+.card {
+    background: var(--color-blanco);
+    border-radius: 8px;
+    overflow: hidden;
+    width: 300px; /* Ancho fijo para que se vean parejas */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1); /* Sombra suave */
+    transition: transform 0.3s ease; /* Transición suave para el zoom */
+}
+
+/* Efecto al pasar el mouse por encima */
+.card:hover {
+    transform: scale(1.05);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover; /* Evita que la imagen se deforme */
+}
+
+.card-info {
+    padding: 15px;
+}
+
+.card-info h3 {
+    margin-bottom: 10px;
+    color: var(--color-primario);
+}
+
+/* ==========================================================================
+   PÁGINA 2: DESTINOS (FILTROS Y MASONRY)
+   ========================================================================== */
+
+.seccion-destinos, .seccion-tabla { padding: 40px; max-width: 1200px; margin: auto; }
+
+/* Filtros */
+.menu-filtros { text-align: center; margin-bottom: 30px; }
+.menu-filtros label {
+    display: inline-block;
+    padding: 10px 20px;
+    background: #ddd;
+    border-radius: 20px;
+    cursor: pointer;
+    margin: 5px;
+    transition: 0.3s;
+}
+.menu-filtros label:hover { background: #bbb; }
+
+#todos:checked ~ .menu-filtros label[for="todos"],
+#cultural:checked ~ .menu-filtros label[for="cultural"],
+#naturaleza:checked ~ .menu-filtros label[for="naturaleza"],
+#playa:checked ~ .menu-filtros label[for="playa"],
+#gastro:checked ~ .menu-filtros label[for="gastro"],
+#religioso:checked ~ .menu-filtros label[for="religioso"] {
+    background: var(--color-primario); color: white;
+}
+
+/* Lógica de filtrado Destinos */
+#cultural:checked ~ .masonry-grid .card-destino:not(.cultural) { display: none; }
+#naturaleza:checked ~ .masonry-grid .card-destino:not(.naturaleza) { display: none; }
+#playa:checked ~ .masonry-grid .card-destino:not(.playa) { display: none; }
+#gastro:checked ~ .masonry-grid .card-destino:not(.gastro) { display: none; }
+#religioso:checked ~ .masonry-grid .card-destino:not(.religioso) { display: none; }
+
+/* Grid Masonry */
+.masonry-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    grid-auto-rows: 150px; 
+    grid-auto-flow: dense; 
+    gap: 15px;
+}
+
+.card-destino.alto { grid-row: span 2; }
+.card-destino.bajo { grid-row: span 1; }
+
+.card-destino {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.card-destino img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.overlay {
+    position: absolute;
+    bottom: 0; left: 0; right: 0; top: 0;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    text-align: center;
+    padding: 20px;
+}
+
+.card-destino:hover img { transform: scale(1.1); }
+.card-destino:hover .overlay { opacity: 1; }
+
+/* ================= 3. TABLA RESPONSIVA DE DESTINOS ================= */
+.seccion-tabla {
+    padding: 40px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.seccion-tabla h2 { 
+    text-align: center; 
+    margin-bottom: 20px; 
+}
+
+.tabla-responsiva {
+    overflow-x: auto; 
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.tabla-precios {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px; 
+}
+
+.tabla-precios th, .tabla-precios td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+.tabla-precios th { 
+    background-color: var(--color-primario); 
+    color: white; 
+}
+
+.tabla-precios tr:hover { 
+    background-color: #f1f1f1; 
+}
+
+/* ==========================================================================
+   PÁGINA 3: AGENCIAS (FLIP CARDS Y ESTRELLAS)
+   ========================================================================== */
+
+.contenedor-agencias {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 50px;
+    flex-wrap: wrap;
+}
+
+.flip-card {
+    background-color: transparent;
+    width: 300px;
+    height: 350px;
+    perspective: 1000px; 
+}
+
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s ease;
+    transform-style: preserve-3d;
+}
+
+.flip-card:hover .flip-card-inner { transform: rotateY(180deg); }
+
+.flip-card-front, .flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    overflow: hidden;
+}
+
+.flip-card-front { background-color: white; color: #333; }
+.flip-card-front img { width: 100%; height: 200px; object-fit: cover; }
+.flip-card-front h2 { margin-top: 15px; font-size: 1.4rem;}
+
+.flip-card-back {
+    background-color: var(--color-primario);
+    color: white;
+    transform: rotateY(180deg); 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Rating Estrellas */
+.rating {
+    display: flex;
+    flex-direction: row-reverse; 
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.rating label {
+    font-size: 40px;
+    color: #888;
+    cursor: pointer;
+    transition: color 0.3s, transform 0.2s;
+}
+
+.rating label:hover,
+.rating label:hover ~ label,
+.rating input:checked ~ label {
+    color: #f1c40f;
+}
+
+.rating label:hover { transform: scale(1.2); }
+
+/* ==========================================================================
+   PÁGINA 4: PRECIOS (TABLAS Y TOOLTIPS)
+   ========================================================================== */
+
+.seccion-precios { padding: 40px 20px; display: flex; justify-content: center; }
+
+.contenedor-tabla {
+    width: 100%;
+    max-width: 900px;
+    overflow-x: auto;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.tabla-comparador {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+}
+
+.tabla-comparador th, .tabla-comparador td {
+    padding: 15px 20px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+.tabla-comparador th {
+    background-color: var(--color-primario);
+    color: white;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+}
+
+.tabla-comparador tbody tr { transition: background-color 0.3s, transform 0.2s; }
+.tabla-comparador tbody tr:hover {
+    background-color: #e9f7ef;
+    transform: scale(1.01);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* Tooltips CSS */
+.con-tooltip {
+    cursor: help;
+    border-bottom: 2px dotted #95a5a6;
+    position: relative;
+}
+
+.con-tooltip::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 130%;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #333;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 5px;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+.con-tooltip::before {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 6px;
+    border-style: solid;
+    border-color: #333 transparent transparent transparent;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+.con-tooltip:hover::after, .con-tooltip:hover::before { opacity: 1; visibility: visible; }
+.con-tooltip:hover::after { bottom: 150%; }
+.con-tooltip:hover::before { bottom: 120%; }
+
+/* ==========================================================================
+   PÁGINA 5: FORMULARIO CONTACTO AVANZADO
+   ========================================================================== */
+
+.seccion-contacto { max-width: 800px; margin: 40px auto; padding: 30px; background: white; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+.seccion-contacto h2 { text-align: center; margin-bottom: 20px; }
+.checkbox-oculto { display: none; }
+
+.formulario-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.campo { display: flex; flex-direction: column; }
+.campo label { margin-bottom: 5px; font-weight: bold; font-size: 0.9rem; }
+.ancho-completo { grid-column: span 2; }
+.text-center { text-align: center; align-items: center; }
+
+@media (max-width: 600px) {
+    .formulario-grid { grid-template-columns: 1fr; }
+    .ancho-completo { grid-column: span 1; }
+}
+
+input:not([type="radio"]):not([type="checkbox"]), textarea {
+    padding: 12px;
+    border: 2px solid #ccc;
+    border-radius: 5px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+input:not(:placeholder-shown):invalid, textarea:not(:placeholder-shown):invalid { border-color: #e74c3c; }
+input:not(:placeholder-shown):valid, textarea:not(:placeholder-shown):valid { border-color: #2ecc71; }
+
+.btn-submit {
+    display: inline-flex; justify-content: center; align-items: center;
+    background-color: var(--color-primario); color: white;
+    padding: 12px 30px; border-radius: 5px; cursor: pointer;
+    font-size: 1rem; transition: 0.3s; width: 200px; height: 50px;
+}
+.btn-submit:hover { background-color: #1a252f; }
+
+.formulario-grid:has(:invalid) .btn-submit {
+    pointer-events: none;
+    background-color: #95a5a6;
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.spinner {
+    display: none; width: 24px; height: 24px;
+    border: 3px solid rgba(255,255,255,0.3); border-top: 3px solid white; border-radius: 50%;
+}
+
+@keyframes girar { 100% { transform: rotate(360deg); } }
+
+.checkbox-oculto:checked ~ .seccion-contacto .texto-btn { display: none; }
+.checkbox-oculto:checked ~ .seccion-contacto .spinner { display: block; animation: girar 1s linear infinite; }
+
+.modal-fondo {
+    display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.6); justify-content: center; align-items: center; z-index: 1000;
+}
+
+.modal-contenido { background: white; padding: 40px; border-radius: 10px; text-align: center; transform: translateY(-50px); transition: 0.5s; }
+.icono-exito { font-size: 3rem; color: #2ecc71; margin-bottom: 15px; }
+.btn-cerrar { display: inline-block; margin-top: 20px; padding: 10px 20px; background: #e74c3c; color: white; border-radius: 5px; cursor: pointer; }
+
+.checkbox-oculto:checked ~ .modal-fondo {
+    display: flex; opacity: 0;
+    animation: apareceModal 0.5s ease 1.5s forwards; 
+}
+@keyframes apareceModal { to { opacity: 1; } }
+
+.checkbox-oculto:checked ~ .modal-fondo .modal-contenido { animation: bajaModal 0.5s ease 1.5s forwards; }
+@keyframes bajaModal { to { transform: translateY(0); } }
+
+
+/* ==========================================================================
+   PÁGINA 6: BLOG (GRILLA NEWSPAPER Y SCROLL REVEAL)
+   ========================================================================== */
+
+.contenedor-blog { max-width: 1000px; margin: 40px auto; padding: 0 20px; }
+
+.filtro-oculto { display: none; }
+.tags-menu { text-align: center; margin-bottom: 40px; }
+.tag {
+    display: inline-block; padding: 8px 15px; background: #eee; color: #555;
+    border-radius: 20px; cursor: pointer; margin: 0 5px; transition: 0.3s; font-weight: bold;
+}
+.tag:hover { background: #ccc; }
+
+#tag-todos:checked ~ .tags-menu label[for="tag-todos"],
+#tag-novedades:checked ~ .tags-menu label[for="tag-novedades"],
+#tag-consejos:checked ~ .tags-menu label[for="tag-consejos"] { background: var(--color-secundario); color: white; }
+
+#tag-novedades:checked ~ .blog-grid .articulo:not(.novedades) { display: none; }
+#tag-consejos:checked ~ .blog-grid .articulo:not(.consejos) { display: none; }
+
+.blog-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; }
+
+.articulo {
+    background: white; border: 1px solid #ddd; box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    display: flex; flex-direction: column;
+}
+
+.articulo.principal { grid-column: span 2; flex-direction: row; }
+.articulo img { width: 100%; height: 250px; object-fit: cover; }
+.articulo.principal img { width: 60%; height: 350px; }
+
+.contenido-articulo { padding: 20px; flex: 1; }
+.contenido-articulo h2 { font-size: 1.5rem; margin: 10px 0; line-height: 1.2; font-family: 'Georgia', serif; }
+.articulo.principal h2 { font-size: 2.2rem; }
+.etiqueta { background: var(--color-primario); color: white; padding: 3px 8px; font-size: 0.8rem; text-transform: uppercase; }
+
+@media (max-width: 768px) {
+    .blog-grid { grid-template-columns: 1fr; }
+    .articulo.principal { grid-column: span 1; flex-direction: column; }
+    .articulo.principal img { width: 100%; height: 250px; }
+}
+
+/* Comentarios y Avatares */
+.seccion-comentarios { margin-top: 60px; border-top: 3px solid #111; padding-top: 30px; }
+.comentario { display: flex; align-items: flex-start; gap: 15px; margin-bottom: 20px; }
+
+.avatar-css {
+    width: 50px; height: 50px; background: var(--color-secundario); border-radius: 50%; position: relative; 
+}
+.avatar-css::after {
+    content: attr(data-inicial); position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%); color: white; font-size: 1.5rem; font-weight: bold;
+}
+.texto-comentario { background: #f0f0f0; padding: 15px; border-radius: 0 10px 10px 10px; flex: 1; }
+
+/* Scroll Reveal */
+@keyframes revelarAlScroll {
+    from { opacity: 0; transform: translateY(50px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.articulo, .comentario {
+    animation: revelarAlScroll linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 20%; 
+}

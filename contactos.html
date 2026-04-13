@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto Avanzado</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">TurismoJujuy</div>
+        <nav class="nav">
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li class="dropdown">
+                    <a href="destinos.html">Destinos ▼</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#">Quebrada</a></li>
+                        <li><a href="#">Valles</a></li>
+                        <li><a href="#">Puna</a></li>
+                    </ul>
+                </li>
+                <li><a href="agencias.html">Agencias</a></li>
+                <li><a href="precios.html">Precios</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contactos.html">Contactos</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <input type="checkbox" id="simular-envio" class="checkbox-oculto">
+
+    <section class="seccion-contacto">
+        <h2>Envíanos tu consulta</h2>
+        
+        <form class="formulario-grid" onsubmit="event.preventDefault();">
+            
+            <div class="campo">
+                <label>Nombre</label>
+                <input type="text" required placeholder="Tu nombre completo">
+            </div>
+            
+            <div class="campo">
+                <label>Email</label>
+                <input type="email" required placeholder="ejemplo@correo.com">
+            </div>
+            
+            <div class="campo ancho-completo">
+                <label>Mensaje</label>
+                <textarea required placeholder="Escribe tu consulta aquí..." rows="5"></textarea>
+            </div>
+
+            <div class="campo ancho-completo text-center">
+                <label for="simular-envio" class="btn-submit">
+                    <span class="texto-btn">Enviar Mensaje</span>
+                    <div class="spinner"></div>
+                </label>
+            </div>
+
+        </form>
+    </section>
+
+    <div class="modal-fondo">
+        <div class="modal-contenido">
+            <div class="icono-exito">✔</div>
+            <h3>¡Mensaje Enviado!</h3>
+            <p>Gracias por contactarnos. Te responderemos a la brevedad.</p>
+            <label for="simular-envio" class="btn-cerrar">Cerrar</label>
+        </div>
+    </div>
+    <footer class="footer">
+        <div class="footer-contenido">
+            <div class="newsletter">
+                <h3>Suscríbete a nuestro Newsletter</h3>
+                <form>
+                    <input type="email" placeholder="Tu correo electrónico" required>
+                    <button type="submit">Enviar</button>
+                </form>
+            </div>
+            <div class="redes-sociales">
+                <a href="#">Facebook</a>
+                <a href="#">Instagram</a>
+            </div>
+        </div>
+        <div class="mapa">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14336.56860010901!2d-65.08866785!3d-24.38137355!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x941b08f4305886eb%3A0xc6ebdb3d1dc3f1fb!2sCiudad%20Perico%2C%20Jujuy!5e0!3m2!1ses!2sar!4v1700000000000!5m2!1ses!2sar" width="100%" height="200" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </footer>
+</body>
+</html>

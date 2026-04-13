@@ -1,0 +1,115 @@
+/* Reseteo y estilos base */
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
+body { background-color: #f4f4f4; }
+.header-simple { background: #2c3e50; color: white; padding: 20px; text-align: center; }
+.btn-volver { color: #f1c40f; text-decoration: none; display: inline-block; margin-top: 10px; }
+
+/* Contenedor Flex para alinear las tarjetas */
+.contenedor-agencias {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 50px;
+    flex-wrap: wrap; /* Para que bajen en pantallas chicas */
+}
+
+/* ================= 1. EFECTO FLIP (ROTACIÓN 3D) ================= */
+
+/* La caja principal da la "perspectiva" (qué tan cerca se ve el efecto 3D) */
+.flip-card {
+    background-color: transparent;
+    width: 300px;
+    height: 350px;
+    perspective: 1000px; 
+}
+
+/* El contenedor interno que realmente gira */
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s ease; /* Duración del giro */
+    transform-style: preserve-3d; /* Permite que los hijos tengan 3D */
+}
+
+/* Al pasar el mouse por la tarjeta, giramos el contenedor interno 180 grados */
+.flip-card:hover .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+/* Estilos compartidos para frente y dorso */
+.flip-card-front, .flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden; /* ¡Clave! Oculta la parte de atrás de los elementos cuando giran */
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    overflow: hidden;
+}
+
+/* Estilo del Frente */
+.flip-card-front {
+    background-color: white;
+    color: #333;
+}
+
+.flip-card-front img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.flip-card-front h2 { margin-top: 15px; font-size: 1.4rem;}
+
+/* Estilo del Dorso (arranca girado 180 grados para quedar de espaldas) */
+.flip-card-back {
+    background-color: #2c3e50;
+    color: white;
+    transform: rotateY(180deg); 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* ================= 2. SISTEMA DE RATING ESTRELLAS (CSS-ONLY) ================= */
+
+/* Usamos row-reverse para invertir visualmente el HTML */
+.rating {
+    display: flex;
+    flex-direction: row-reverse; 
+    justify-content: center;
+    margin-top: 20px;
+}
+
+/* Ocultamos los botones redondos tradicionales */
+.rating input {
+    display: none;
+}
+
+/* Estilos de la estrella (usamos un caracter Unicode) */
+.rating label {
+    font-size: 40px;
+    color: #888; /* Color estrella vacía */
+    cursor: pointer;
+    transition: color 0.3s, transform 0.2s; /* Transición para el color y el aumento de tamaño */
+}
+
+/* Magia CSS: 
+   Cuando pasamos el mouse (:hover) o hacemos clic (:checked) en un input...
+   pintamos el label actual Y todos los labels que le siguen (~) de color amarillo.
+   Como usamos row-reverse, "los que le siguen en HTML" visualmente están a la izquierda!
+*/
+.rating label:hover,
+.rating label:hover ~ label,
+.rating input:checked ~ label {
+    color: #f1c40f; /* Color estrella llena (Amarillo) */
+}
+
+/* Animación extra: La estrella sobre la que está el mouse crece un poquito */
+.rating label:hover {
+    transform: scale(1.2);
+}

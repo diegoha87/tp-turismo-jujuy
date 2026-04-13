@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turismo - Jujuy</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">TurismoJujuy</div>
+        <nav class="nav">
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li class="dropdown">
+                    <a href="destinos.html">Destinos ▼</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#">Quebrada</a></li>
+                        <li><a href="#">Valles</a></li>
+                        <li><a href="#">Puna</a></li>
+                    </ul>
+                </li>
+                <li><a href="agencias.html">Agencias</a></li>
+                <li><a href="precios.html">Precios</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contactos.html">Contactos</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+    <video autoplay loop muted playsinline class="video-fondo">
+        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+    </video>
+    
+    <div class="hero-overlay">
+        <h1 class="texto-animado">Descubre tu próximo destino</h1>
+        
+        <p class="contador-contenedor">Más de <span class="contador"></span> visitantes diarios</p>
+    </div>
+    </section>
+
+<section class="testimonios">
+    <h2>Lo que dicen nuestros viajeros</h2>
+    <div class="carrusel-contenedor">
+        <div class="carrusel-slide">
+            <div class="testimonio">"¡La Quebrada es increíble! Un viaje inolvidable." - Ana</div>
+            <div class="testimonio">"La paz de la Puna no tiene precio." - Carlos</div>
+            <div class="testimonio">"Excelente gastronomía en los Valles." - Laura</div>
+            <div class="testimonio">"¡La Quebrada es increíble! Un viaje inolvidable." - Ana</div>
+        </div>
+    </div>
+</section>
+
+    <section class="destinos">
+        <h2>Destinos Destacados</h2>
+        <div class="grid-tarjetas">
+            <article class="card">
+                <img src="https://picsum.photos/300/200?random=1" alt="Purmamarca">
+                <div class="card-info">
+                    <h3>Purmamarca</h3>
+                    <p>Cerro de los 7 colores.</p>
+                </div>
+            </article>
+            <article class="card">
+                <img src="https://picsum.photos/300/200?random=2" alt="Tilcara">
+                <div class="card-info">
+                    <h3>Tilcara</h3>
+                    <p>Pucará y cultura viva.</p>
+                </div>
+            </article>
+            <article class="card">
+                <img src="https://picsum.photos/300/200?random=3" alt="Salinas Grandes">
+                <div class="card-info">
+                    <h3>Salinas Grandes</h3>
+                    <p>Un mar de sal en la altura.</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-contenido">
+            <div class="newsletter">
+                <h3>Suscríbete a nuestro Newsletter</h3>
+                <form>
+                    <input type="email" placeholder="Tu correo electrónico" required>
+                    <button type="submit">Enviar</button>
+                </form>
+            </div>
+            <div class="redes-sociales">
+                <a href="#">Facebook</a>
+                <a href="#">Instagram</a>
+            </div>
+        </div>
+        <div class="mapa">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14336.56860010901!2d-65.08866785!3d-24.38137355!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x941b08f4305886eb%3A0xc6ebdb3d1dc3f1fb!2sCiudad%20Perico%2C%20Jujuy!5e0!3m2!1ses!2sar!4v1700000000000!5m2!1ses!2sar" width="100%" height="200" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </footer>
+
+</body>
+</html>

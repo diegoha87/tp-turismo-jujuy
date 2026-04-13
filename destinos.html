@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destinos y Precios</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">TurismoJujuy</div>
+        <nav class="nav">
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li class="dropdown">
+                    <a href="destinos.html">Destinos ▼</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#">Quebrada</a></li>
+                        <li><a href="#">Valles</a></li>
+                        <li><a href="#">Puna</a></li>
+                    </ul>
+                </li>
+                <li><a href="agencias.html">Agencias</a></li>
+                <li><a href="precios.html">Precios</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contactos.html">Contactos</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="seccion-destinos">
+        
+        <input type="radio" name="filtro" id="todos" checked>
+        <input type="radio" name="filtro" id="cultural">
+        <input type="radio" name="filtro" id="naturaleza">
+        <input type="radio" name="filtro" id="playa">
+        <input type="radio" name="filtro" id="gastro">
+        <input type="radio" name="filtro" id="religioso">
+
+        <div class="menu-filtros">
+            <label for="todos">Todos</label>
+            <label for="cultural">Cultural</label>
+            <label for="naturaleza">Naturaleza</label>
+            <label for="playa">Sol y Playa</label>
+            <label for="gastro">Gastronómico</label>
+            <label for="religioso">Religioso</label>
+        </div>
+
+        <div class="masonry-grid">
+            
+            <article class="card-destino alto cultural">
+                <img src="https://picsum.photos/400/600?random=1" alt="Pucará">
+                <div class="overlay">
+                    <h3>Pucará de Tilcara</h3>
+                    <p>Ruinas preincaicas (Cultural)</p>
+                </div>
+            </article>
+
+            <article class="card-destino bajo naturaleza">
+                <img src="https://picsum.photos/400/300?random=2" alt="Parque">
+                <div class="overlay">
+                    <h3>Parque Calilegua</h3>
+                    <p>Selva de Yungas (Naturaleza)</p>
+                </div>
+            </article>
+
+            <article class="card-destino alto gastro">
+                <img src="https://picsum.photos/400/600?random=3" alt="Comida">
+                <div class="overlay">
+                    <h3>Ruta de la Empanada</h3>
+                    <p>Sabores locales (Gastronómico)</p>
+                </div>
+            </article>
+
+            <article class="card-destino bajo religioso">
+                <img src="https://picsum.photos/400/300?random=4" alt="Iglesia">
+                <div class="overlay">
+                    <h3>Iglesia de Uquía</h3>
+                    <p>Ángeles Arcabuceros (Religioso)</p>
+                </div>
+            </article>
+
+            <article class="card-destino alto playa">
+                <img src="https://picsum.photos/400/600?random=5" alt="Dique">
+                <div class="overlay">
+                    <h3>Dique La Ciénaga</h3>
+                    <p>Sol y agua (Sol y Playa)</p>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <section class="seccion-tabla">
+        <h2>Lista de Precios y Destinos</h2>
+        <div class="tabla-responsiva">
+            <table class="tabla-precios">
+                <thead>
+                    <tr>
+                        <th>Destino</th>
+                        <th>Categoría</th>
+                        <th>Duración</th>
+                        <th>Precio (ARS)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Tilcara</td>
+                        <td>Cultural</td>
+                        <td>Día completo</td>
+                        <td>$25,000</td>
+                    </tr>
+                    <tr>
+                        <td>Calilegua</td>
+                        <td>Naturaleza</td>
+                        <td>2 Días</td>
+                        <td>$45,000</td>
+                    </tr>
+                    <tr>
+                        <td>Uquía</td>
+                        <td>Religioso</td>
+                        <td>Medio día</td>
+                        <td>$15,000</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+    <footer class="footer">
+        <div class="footer-contenido">
+            <div class="newsletter">
+                <h3>Suscríbete a nuestro Newsletter</h3>
+                <form>
+                    <input type="email" placeholder="Tu correo electrónico" required>
+                    <button type="submit">Enviar</button>
+                </form>
+            </div>
+            <div class="redes-sociales">
+                <a href="#">Facebook</a>
+                <a href="#">Instagram</a>
+            </div>
+        </div>
+        <div class="mapa">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14336.56860010901!2d-65.08866785!3d-24.38137355!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x941b08f4305886eb%3A0xc6ebdb3d1dc3f1fb!2sCiudad%20Perico%2C%20Jujuy!5e0!3m2!1ses!2sar!4v1700000000000!5m2!1ses!2sar" width="100%" height="200" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,158 @@
+/* Reseteo básico */
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
+body { background-color: #f4f4f4; color: #333; }
+.header-simple { background: #2c3e50; color: white; padding: 20px; text-align: center; }
+.btn-volver { color: #f1c40f; text-decoration: none; display: inline-block; margin-top: 10px; }
+.seccion-contacto { max-width: 800px; margin: 40px auto; padding: 30px; background: white; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+.seccion-contacto h2 { text-align: center; margin-bottom: 20px; }
+
+/* Ocultamos el checkbox "motor" */
+.checkbox-oculto { display: none; }
+
+/* ================= 1. DISEÑO RESPONSIVO (GRID Y FLEXBOX) ================= */
+.formulario-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Dos columnas iguales por defecto (PC) */
+    gap: 20px;
+}
+
+/* Flexbox para alinear la etiqueta y el input */
+.campo { display: flex; flex-direction: column; }
+.campo label { margin-bottom: 5px; font-weight: bold; font-size: 0.9rem; }
+
+/* Esta clase hace que un campo ocupe las dos columnas de la grilla (ej: Textarea) */
+.ancho-completo { grid-column: span 2; }
+.text-center { text-align: center; align-items: center; }
+
+/* Media Query: Si la pantalla es chica (Celular), la grilla pasa a tener solo 1 columna */
+@media (max-width: 600px) {
+    .formulario-grid { grid-template-columns: 1fr; }
+    .ancho-completo { grid-column: span 1; }
+}
+
+/* ================= 2. VALIDACIÓN EN TIEMPO REAL ================= */
+input, textarea {
+    padding: 12px;
+    border: 2px solid #ccc;
+    border-radius: 5px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+/* Si el campo está vacío (placeholder visible) no hacemos nada.
+   Pero si escriben algo mal, borde rojo. */
+input:not(:placeholder-shown):invalid,
+textarea:not(:placeholder-shown):invalid {
+    border-color: #e74c3c; /* Rojo de error */
+}
+
+/* Si escriben algo correcto y válido, borde verde. */
+input:not(:placeholder-shown):valid,
+textarea:not(:placeholder-shown):valid {
+    border-color: #2ecc71; /* Verde de éxito */
+}
+
+/* ================= 3. BOTÓN Y SPINNER DE CARGA ================= */
+.btn-submit {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #2c3e50;
+    color: white;
+    padding: 12px 30px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: 0.3s;
+    width: 200px;
+    height: 50px;
+}
+.btn-submit:hover { background-color: #1a252f; }
+
+.spinner {
+    display: none; /* Oculto por defecto */
+    width: 24px;
+    height: 24px;
+    border: 3px solid rgba(255,255,255,0.3);
+    border-top: 3px solid white;
+    border-radius: 50%;
+}
+
+/* Animación de giro */
+@keyframes girar {
+    100% { transform: rotate(360deg); }
+}
+
+/* ================= 4. MAGIA CSS: ACTIVAR CARGA Y MODAL ================= */
+
+/* CUANDO HACEMOS CLIC EN ENVIAR (El checkbox se marca): */
+
+/* A. Ocultamos el texto del botón y mostramos el spinner girando */
+.checkbox-oculto:checked ~ .seccion-contacto .texto-btn { display: none; }
+.checkbox-oculto:checked ~ .seccion-contacto .spinner { 
+    display: block; 
+    animation: girar 1s linear infinite; 
+}
+
+/* ================= 5. EL MODAL DE CONFIRMACIÓN ================= */
+.modal-fondo {
+    display: none; /* Oculto por defecto */
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.6);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-contenido {
+    background: white;
+    padding: 40px;
+    border-radius: 10px;
+    text-align: center;
+    transform: translateY(-50px);
+    transition: 0.5s;
+}
+
+.icono-exito { font-size: 3rem; color: #2ecc71; margin-bottom: 15px; }
+.btn-cerrar {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 20px;
+    background: #e74c3c;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* B. Mostramos el modal con un retraso (para simular el tiempo de carga del spinner) */
+.checkbox-oculto:checked ~ .modal-fondo {
+    display: flex;
+    opacity: 0;
+    /* La animación apareceModal tarda 0.5s, arranca después de 1.5s de retraso, y se queda fija (forwards) */
+    animation: apareceModal 0.5s ease 1.5s forwards; 
+}
+
+/* Animación para que el modal aparezca flotando suavemente */
+@keyframes apareceModal {
+    to { 
+        opacity: 1; 
+    }
+}
+.checkbox-oculto:checked ~ .modal-fondo .modal-contenido {
+    animation: bajaModal 0.5s ease 1.5s forwards;
+}
+@keyframes bajaModal {
+    to { transform: translateY(0); }
+}
+
+/* ================= 6. BLOQUEAR BOTÓN SI HAY ERRORES ================= */
+
+/* Le decimos a CSS: "Si la grilla del formulario TIENE (:has) algún 
+   campo que sea INVÁLIDO (:invalid), aplícale esto al botón .btn-submit" */
+.formulario-grid:has(:invalid) .btn-submit {
+    pointer-events: none; /* MAGIA: Esto desactiva completamente los clics en el botón */
+    background-color: #95a5a6; /* Le cambiamos el color a un gris apagado */
+    opacity: 0.6; /* Lo hacemos un poco transparente */
+    cursor: not-allowed;
+}
